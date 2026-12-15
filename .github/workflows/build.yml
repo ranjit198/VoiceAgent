@@ -23,21 +23,14 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
 
-      - name: Setup Gradle
+      - name: Setup Gradle 8.7
         uses: gradle/actions/setup-gradle@v4
-
-      - name: Check project files
-        working-directory: VoiceAgent
-        run: |
-          pwd
-          ls -la
-          ls -l gradlew
+        with:
+          gradle-version: '8.7'
 
       - name: Build APK
         working-directory: VoiceAgent
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
